@@ -71,6 +71,12 @@
       "source": "./plugins/emil-design-eng",
       "version": "1.0.0",
       "description": "Emil Kowalski 디자인 엔지니어링: 애니메이션·모션·UI 다듬기 21개 스킬 (from github.com/emilkowalski/skills, MIT)"
+    },
+    {
+      "name": "motion-library",
+      "source": "./plugins/motion-library",
+      "version": "1.0.0",
+      "description": "UI 모션 45가지 번호 사전(M01–M45): 번호로 부르면 사양대로 적용"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "name": "motion-library",
+  "description": "UI 모션 45가지 번호 사전(M01–M45)과 적용 기준",
+  "version": "1.0.0",
+  "author": {
+    "name": "wkdi48697-coder"
+  },
+  "keywords": [
+    "motion",
+    "animation",
+    "ui"
+  ]
+}
