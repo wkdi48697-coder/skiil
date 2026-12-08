@@ -1,0 +1,12 @@
+{
+  "name": "wkdi-skills",
+  "owner": { "name": "wkdi48697-coder" },
+  "plugins": [
+    {
+      "name": "superpowers",
+      "source": "./plugins/superpowers",
+      "description": "Core skills library (TDD, debugging, planning, subagent-driven development) by Jesse Vincent, MIT license. Copied from github.com/obra/superpowers v7.0.2",
+      "version": "7.0.2"
+    }
+  ]
+}

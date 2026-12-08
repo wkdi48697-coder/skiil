@@ -1,0 +1,37 @@
+# skiil — 내 Claude 스킬·플러그인 마켓플레이스
+
+이 저장소는 Claude 플러그인 마켓플레이스입니다. 개인 계정과 회사 계정에서 같은 스킬을 함께 쓰려고 만들었습니다.
+
+## 들어 있는 플러그인
+
+| 플러그인 | 내용 | 출처 |
+|---|---|---|
+| `superpowers` | 브레인스토밍 → 설계 → 계획 → 서브에이전트 개발 → 코드 리뷰, TDD, 디버깅 스킬 15개 | [obra/superpowers](https://github.com/obra/superpowers) v7.0.2 (MIT 라이선스, © Jesse Vincent) |
+
+## Claude에서 쓰는 방법
+
+**claude.ai / Claude 데스크톱**
+1. **Customize > Plugins**로 이동
+2. 마켓플레이스 추가 → `wkdi48697-coder/skiil` 입력
+3. `superpowers` 설치
+
+**Claude Code (터미널)**
+```
+/plugin marketplace add wkdi48697-coder/skiil
+/plugin install superpowers@wkdi-skills
+```
+
+## 구조
+
+```
+.claude-plugin/marketplace.json   ← 마켓플레이스 목록
+plugins/
+  superpowers/                    ← obra/superpowers 원본 그대로 (LICENSE 포함)
+    .claude-plugin/plugin.json
+    skills/
+    hooks/
+```
+
+## 새 스킬 추가하기
+
+`plugins/` 아래에 플러그인 폴더를 만들고(`.claude-plugin/plugin.json` + `skills/<이름>/SKILL.md`), `.claude-plugin/marketplace.json`의 `plugins` 목록에 한 줄 추가하면 됩니다.
