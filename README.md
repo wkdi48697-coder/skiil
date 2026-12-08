@@ -9,12 +9,11 @@
 | `superpowers` | 브레인스토밍 → 설계 → 계획 → 서브에이전트 개발 → 코드 리뷰, TDD, 디버깅 스킬 15개 | [obra/superpowers](https://github.com/obra/superpowers) v7.0.2 (MIT 라이선스, © Jesse Vincent) |
 | `document-skills` | Excel·Word·PowerPoint·PDF 만들기/편집 (xlsx, docx, pptx, pdf) | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
 | `example-skills` | 스킬 만들기, 프론트엔드 디자인, 웹앱 테스트, MCP 서버 만들기, 사내 공지 글쓰기, 문서 공동작성, 테마·브랜드, 알고리즘 아트 등 12개 | 〃 |
-| `claude-api` | Claude API·SDK로 앱 만들기 | 〃 |
 | `academy-guide` | Claude 사용법 강좌·튜토리얼 추천 | 〃 |
 | `discernment-nudge` | 답변 끝에 사실 확인용 후속 질문 2~3개 붙이기 | 〃 |
 | `ui-ux-pro-max` | UI/UX 디자인 지식 DB(스타일 80, 색상 팔레트 194, 폰트 조합 74, 차트 25) + 디자인 시스템·브랜드·배너·슬라이드·UI 스타일링 스킬 7개 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) v2.15.0 (MIT) |
 
-`plugins/anthropic-skills/` 는 anthropics/skills 원본 그대로입니다(라이선스 파일·THIRD_PARTY_NOTICES.md 포함). Claude 앱에는 xlsx·docx·pptx·pdf 스킬이 이미 기본으로 들어 있으니, `document-skills`는 Claude Code 등 기본 스킬이 없는 곳에서만 설치하세요.
+`document-skills`·`example-skills`·`academy-guide`·`discernment-nudge` 는 anthropics/skills 원본 스킬을 플러그인별 폴더로 나눠 담았습니다(각 스킬의 LICENSE.txt·THIRD_PARTY_NOTICES.md 포함). `claude-api` 는 이름에 예약어(claude)가 들어가 claude.ai에서 경고가 나서 뺐습니다. Claude 앱에는 xlsx·docx·pptx·pdf 스킬이 이미 기본으로 들어 있으니, `document-skills`는 Claude Code 등 기본 스킬이 없는 곳에서만 설치하세요.
 
 ## Claude에서 쓰는 방법
 
