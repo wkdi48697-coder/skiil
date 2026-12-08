@@ -4,50 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모션 사전 45</title>
-<meta name="claude:search" content="앱과 웹에서 쓰는 UI 모션 45가지를 번호로 정리한 사전. 카드마다 실제로 움직이는 데모, 쓰는 상황, AI에게 붙여 넣을 요청 문장과 시간·곡선 사양이 있고 문장을 복사할 수 있다. 분류 필터와 검색이 있는 밝은 카드형 레퍼런스 페이지로, 애니메이션 치트시트나 마이크로 인터랙션 모음과 비슷하다.">
-<style>:root{color-scheme:light}</style>
+<meta name="claude:search" content="앱과 웹에서 쓰는 UI 모션 45가지를 번호로 정리한 도구. 왼쪽 목록에서 모션을 고르면 가운데 휴대폰 화면에서 실제로 움직이고, 오른쪽에서 쓰는 상황과 AI에게 붙여 넣을 요청 문장, 시간과 곡선 값을 보고 복사한다. 키보드 화살표로 넘기는 모션 견본집 겸 애니메이션 치트시트.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{
-  --bg:#f6f6f4;--panel:#fff;--ink:#16181d;--muted:#5d6270;--line:#e4e4e0;--soft:#eef0f3;
-  --blue:#2563eb;--red:#e5484d;--yellow:#f5b301;--green:#16a34a;
-  --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);
-  --r:14px;
-  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
-.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
-header h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px;letter-spacing:-.02em}
-header p{margin:0;color:var(--muted);max-width:44em}
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:14px 0;margin:20px 0 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
-.bar input{flex:1 1 220px;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
-.bar input:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--muted);min-height:34px}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.count{font-size:13px;color:var(--muted)}
-details.rules{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 18px;margin:16px 0 24px}
-details.rules summary{cursor:pointer;padding:14px 0;font-weight:600}
-details.rules ul{margin:0 0 16px;padding-left:1.2em;color:var(--muted);font-size:14px}
-details.rules code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
-h2.grp{font-size:18px;margin:32px 0 12px;display:flex;gap:10px;align-items:baseline}
-h2.grp span{font-size:13px;color:var(--muted);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
-.stage{height:150px;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.top{display:flex;align-items:baseline;gap:8px}
-.no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue);font-size:14px}
-.nm{font-weight:650}
-.en{color:var(--muted);font-size:12.5px;margin-left:auto}
-.use{font-size:13.5px;color:var(--muted);margin:0}
-.prompt{font-size:13.5px;background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:4px 0 0}
-.spec{font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
-.copy{align-self:flex-start;margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:13px;padding:6px 10px;cursor:pointer;min-height:34px;transition:transform 120ms var(--ease-out)}
-.copy:active{transform:scale(.97)}
-.hint{position:absolute;bottom:6px;right:8px;font-size:11px;color:var(--muted)}
-.empty{color:var(--muted);padding:40px 0;text-align:center}
+/* VOICE: 정확한 작업 도구, 장식 없음
+   IDEA: 견본집. 목록에서 고르면 실물 화면에서 바로 재생
+   PICTURE: 가운데 큰 휴대폰 화면 하나
+   COLOUR+TYPE: 강철빛 바탕, 남색 잉크, 코발트 하나 / Pretendard 한 가족, 번호를 크게
+   LAYOUT: 목록 | 화면 | 설명, 좁으면 화면→설명→목록 */
+:root{color-scheme:light;--bg:#e7eaf0;--paper:#f7f8fb;--ink:#0e1830;--mut:#56607a;--line:#cfd5e0;--co:#2f5bff;--co2:#dfe6ff;
+--blue:#2f5bff;--red:#e5484d;--yellow:#f5b301;--soft:#eef0f5;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);
+font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+</style>
+</head>
+<body>
 
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;height:100vh}
+.side{border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--paper);height:100vh}
+.brand{padding:22px 20px 14px}
+.brand h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.find{margin:0 16px 10px;position:relative}
+.find input{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:15px}
+.list{overflow-y:auto;flex:1;padding:4px 8px 24px;scrollbar-width:thin}
+.list h2{font-size:12.5px;font-weight:600;color:var(--mut);margin:16px 12px 6px}
+.it{display:flex;align-items:baseline;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:15px;min-height:38px}
+.it b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;width:30px;flex:none}
+.it:hover{background:var(--soft)}
+.it[aria-current=true]{background:var(--ink);color:#fff}
+.it[aria-current=true] b{color:#9fb3ff}
+.none{padding:16px 12px;color:var(--mut);font-size:14px}
+</style>
+
+<div class="app">
+<aside class="side">
+  <div class="brand"><h1>모션 사전 45</h1><p>고르면 화면에서 바로 움직입니다</p></div>
+  <div class="find"><input id="q" type="search" placeholder="이름이나 상황으로 찾기" aria-label="모션 찾기"></div>
+  <nav class="list" id="list" aria-label="모션 목록"></nav>
+</aside>
+
+<style>
+.center{display:grid;place-items:center;padding:32px;position:relative;background:
+ radial-gradient(circle at 50% 42%,#f4f6fa 0,#e7eaf0 62%)}
+.phone{width:340px;height:min(680px,calc(100vh - 120px));min-height:520px;border-radius:46px;background:var(--ink);padding:12px;box-shadow:0 30px 60px -20px rgba(14,24,48,.45),inset 0 0 0 2px #2a3655}
+.screen{width:100%;height:100%;border-radius:36px;background:#f2f4f8;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.sbar{height:40px;flex:none;display:flex;justify-content:center;align-items:center}
+.sbar i{width:96px;height:24px;border-radius:12px;background:var(--ink)}
+.host,.stage{min-height:0}
+.stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.zoom{transform:scale(1.45);display:grid;place-items:center}
+.web .zoom{transform:none;width:100%;height:100%;display:block}
+.tip{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;color:var(--mut)}
+.replay{position:absolute;top:22px;right:22px;z-index:2;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;min-height:36px}
+</style>
+<main class="center">
+  <button class="replay" id="replay" type="button">다시 재생</button>
+  <div class="phone"><div class="screen"><div class="sbar"><i></i></div><div id="host" class="host" style="flex:1;display:flex;flex-direction:column"></div></div></div>
+</main>
+
+<style>
+.info{border-left:1px solid var(--line);background:var(--paper);padding:36px 32px;overflow-y:auto;height:100vh;display:flex;flex-direction:column;gap:22px}
+.num{font-size:88px;font-weight:800;line-height:.9;letter-spacing:-.05em;color:var(--co);font-variant-numeric:tabular-nums}
+.nm{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.15;margin:10px 0 0}
+.en{color:var(--mut);font-size:15px;margin-top:4px}
+.grp{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--co2);color:#2140c0;margin-top:12px}
+.sec h3{font-size:13px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.sec p{margin:0}
+.ask{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.65}
+.cp{margin-top:10px;width:100%;height:46px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:650;cursor:pointer;transition:transform 140ms var(--ease-out)}
+.cp:active{transform:scale(.98)}
+.spec{font-size:15px}
+.nav{display:flex;gap:8px;margin-top:auto}
+.nav button{flex:1;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer}
+.keys{font-size:12.5px;color:var(--mut);text-align:center}
+details.rule{border-top:1px solid var(--line);padding-top:14px}
+details.rule summary{cursor:pointer;font-weight:600;font-size:14px}
+details.rule ul{padding-left:1.1em;margin:10px 0 0;font-size:13.5px;color:var(--mut)}
+@media (max-width:1100px){.app{grid-template-columns:260px minmax(0,1fr) 320px}.num{font-size:64px}.info{padding:28px 22px}}
+@media (max-width:860px){
+ .app{display:flex;flex-direction:column;height:auto}
+ .center{order:1;padding:20px 16px}
+ .info{order:2;height:auto;border-left:0;border-top:1px solid var(--line)}
+ .side{order:3;height:auto;border-right:0;border-top:1px solid var(--line)}
+ .list{overflow:visible}
+ .phone{width:min(300px,100%);height:460px;min-height:0}
+ .num{font-size:56px}.nm{font-size:26px}
+ .center{display:flex;flex-direction:column;gap:12px}.replay{position:static;align-self:flex-end}
+}
+</style>
+<section class="info" id="info" aria-live="polite">
+  <div><div class="num" id="d-no">M01</div><h2 class="nm" id="d-nm"></h2><div class="en" id="d-en"></div><span class="grp" id="d-g"></span></div>
+  <div class="sec"><h3>언제 쓰나</h3><p id="d-use"></p></div>
+  <div class="sec"><h3>AI에게 이렇게 말하세요</h3><div class="ask" id="d-pr"></div><button class="cp" id="cp" type="button">요청 문장 복사</button></div>
+  <div class="sec"><h3>시간과 움직임</h3><p class="spec" id="d-spec"></p></div>
+  <details class="rule"><summary>모든 모션의 공통 기준</summary><ul>
+    <li>하루 수백 번 쓰는 동작에는 넣지 않고, 축하는 드문 순간에만.</li>
+    <li>들어올 때 cubic-bezier(0.23,1,0.32,1), 화면 안 이동 cubic-bezier(0.77,0,0.175,1). ease-in은 쓰지 않음.</li>
+    <li>버튼 100–160ms, 드롭다운 150–250ms, 모달·토스트 200–500ms, 그 밖 300ms 이하.</li>
+    <li>여러 개는 30–80ms씩 엇갈려. transform과 opacity만. 동작 줄이기 설정 존중.</li>
+  </ul></details>
+  <div class="nav"><button id="prev" type="button">이전</button><button id="next" type="button">다음</button></div>
+  <div class="keys">키보드 ↑ ↓ 로도 넘길 수 있습니다</div>
+</section>
+</div>
+
+<style>
 /* ---- demos ---- */
 .spin{width:30px;height:30px;border-radius:50%;border:3px solid #c9d6f7;border-top-color:var(--blue);animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
@@ -131,7 +200,7 @@ h2.grp span{font-size:13px;color:var(--muted);font-weight:400}
 .cb input:focus-visible+.bx{outline:2px solid var(--blue);outline-offset:2px}
 .conf{position:absolute;width:7px;height:10px;top:50%;left:50%;border-radius:2px;pointer-events:none}
 .toast,.snack{position:absolute;left:50%;bottom:12px;transform:translate(-50%,20px);opacity:0;background:#1f2329;color:#fff;font-size:13px;padding:9px 14px;border-radius:10px;white-space:nowrap;transition:transform 300ms var(--ease-out),opacity 200ms;display:flex;gap:12px;align-items:center}
-.toast.on,.snack.on{transform:translate(-50%,0);opacity:1}
+.toast,.snack{pointer-events:none;bottom:36px}.toast.on,.snack.on{pointer-events:auto;transform:translate(-50%,0);opacity:1}
 .snack button{background:none;border:0;color:#8fb4ff;font:inherit;font-weight:700;cursor:pointer;padding:4px}
 .small{background:#fff;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer;min-height:36px}
 .otp{width:170px;height:44px;border:2px solid #c9ced8;border-radius:10px;background:#fff;font:inherit;text-align:center;letter-spacing:.3em;font-size:16px}
@@ -219,51 +288,18 @@ h2.grp span{font-size:13px;color:var(--muted);font-weight:400}
 .mq .in i{width:70px;height:36px;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);border:1px solid var(--line)}
 @keyframes mqm{to{transform:translateX(-50%)}}
 .mq:hover .in{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
-  .rm{display:block}
-}
-.rm{display:none;font-size:13px;color:var(--muted);margin-top:8px}
+
+.screen .sbox,.screen .hz{height:100%}
+.screen .hz .tall{height:1600px}.screen .hz .pin{height:var(--sh,560px)}
+.screen .hz .row i{flex-basis:170px;height:150px}
+.screen .blk{height:64px}.screen .tr2{font-size:30px}
+.screen .par{height:220px}
+.screen .mq{width:100%}
 </style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <h1>모션 사전 45</h1>
-  <p>앱 속 모션 36개와 웹 스크롤 모션 9개를 번호로 정리했습니다. 각 카드를 눌러 보면 실제로 움직이고, “요청 문장 복사”로 AI에게 바로 붙여 넣을 수 있습니다. 작업을 맡길 때 번호로 불러도 됩니다(예: “M22 토스트 넣어 줘”).</p>
-  <p class="rm">이 기기는 ‘동작 줄이기’가 켜져 있어 데모가 정지된 모습으로 보입니다.</p>
-</header>
-
-<div class="bar">
-  <input id="q" type="search" placeholder="이름·용도로 찾기 (예: 로딩, 좋아요, 스크롤)" aria-label="모션 찾기">
-  <div class="seg" role="group" aria-label="분류">
-    <button data-f="all" aria-pressed="true">전체</button>
-    <button data-f="load" aria-pressed="false">로딩·대기</button>
-    <button data-f="status" aria-pressed="false">상태·진행</button>
-    <button data-f="feedback" aria-pressed="false">피드백</button>
-    <button data-f="react" aria-pressed="false">반응</button>
-    <button data-f="control" aria-pressed="false">선택 컨트롤</button>
-    <button data-f="web" aria-pressed="false">웹 스크롤</button>
-  </div>
-  <span class="count" id="cnt"></span>
-</div>
-
-<details class="rules">
-  <summary>모든 모션에 공통으로 적용하는 기준</summary>
-  <ul>
-    <li>하루에 수백 번 쓰는 동작(단축키, 명령창)에는 모션을 넣지 않습니다. 첫 구매·완료처럼 드문 순간에만 화려하게 씁니다.</li>
-    <li>곡선: 들어올 때 <code>cubic-bezier(0.23,1,0.32,1)</code>(강한 ease-out), 화면 안에서 이동할 때 <code>cubic-bezier(0.77,0,0.175,1)</code>. UI에 ease-in은 쓰지 않습니다.</li>
-    <li>시간: 버튼 눌림 100–160ms, 툴팁 125–200ms, 드롭다운 150–250ms, 모달·시트·토스트 200–500ms. 그 밖의 UI는 300ms를 넘기지 않습니다.</li>
-    <li>여러 개가 함께 들어올 때는 30–80ms씩 엇갈려(스태거) 들어오게 합니다. <code>scale(0)</code>에서 시작하지 않고 0.9 안팎에서 시작합니다.</li>
-    <li>transform과 opacity만 움직입니다(width·height·top은 피함). ‘동작 줄이기’ 설정이면 움직임을 끄거나 페이드로 바꿉니다.</li>
-  </ul>
-</details>
-
-<div id="groups"></div>
-<p class="empty" id="empty" hidden>찾는 모션이 없습니다.</p>
-</div>
 
 <script>
+{
+
 const H='<path d="M12 21s-7.5-4.6-9.6-9.1C1 8.6 3 5 6.6 5c2.2 0 3.6 1.3 5.4 3.3C13.8 6.3 15.2 5 17.4 5 21 5 23 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/>';
 const heart=(c='')=>`<svg viewBox="0 0 24 24" class="${c}">${H}</svg>`;
 const bell='<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
@@ -272,7 +308,7 @@ const star='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.
 const lines=n=>Array.from({length:n},()=>'<i></i>').join('');
 const blks=n=>Array.from({length:n},()=>'<div class="blk"></div>').join('');
 
-const GROUPS={load:'로딩·대기',status:'상태·진행',feedback:'완료·피드백',react:'반응·좋아요',control:'선택 컨트롤',web:'웹 스크롤 모션'};
+
 
 /* id, group, 이름, English, 언제 쓰나, 요청 문장(직접 작성), 사양, 데모 HTML, 초기화 함수 */
 const M=[
@@ -326,32 +362,56 @@ const M=[
 
 function obs(el,sel){const root=el.querySelector('.sbox');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root,threshold:.4});el.querySelectorAll(sel).forEach(x=>io.observe(x))}
 
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const box=document.getElementById('groups');
-for(const g of Object.keys(GROUPS)){
-  const items=M.filter(m=>m[1]===g); if(!items.length)continue;
-  const sec=document.createElement('section'); sec.dataset.g=g;
-  sec.innerHTML=`<h2 class="grp">${GROUPS[g]}<span>${items.length}개</span></h2><div class="grid"></div>`;
-  const grid=sec.querySelector('.grid');
-  for(const m of items){
-    const [no,,ko,en,use,pr,spec,demo,init]=m;
-    const c=document.createElement('article'); c.className='card'; c.id='M'+no;
-    c.dataset.text=(no+' M'+no+' '+ko+' '+en+' '+use+' '+pr).toLowerCase();
-    c.innerHTML=`<div class="stage">${demo}</div><div class="meta"><div class="top"><span class="no">M${no}</span><span class="nm">${esc(ko)}</span><span class="en">${esc(en)}</span></div><p class="use">${esc(use)}</p><p class="prompt">“${esc(pr)}”</p><span class="spec">${esc(spec)}</span><button class="copy" type="button">요청 문장 복사</button></div>`;
-    grid.appendChild(c);
-    try{ if(init) init(c); }catch(e){}
-    const btn=c.querySelector('.copy');
-    btn.onclick=async()=>{const txt=`[M${no} ${ko}] ${pr} (${spec})`;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}btn.textContent=ok?'복사했어요':'복사 안 됨: 문장을 직접 선택하세요';setTimeout(()=>btn.textContent='요청 문장 복사',1600)};
-  }
-  box.appendChild(sec);
+
+const GROUPS={load:'로딩·대기',status:'상태·진행',feedback:'완료·피드백',react:'반응·좋아요',control:'선택 컨트롤',web:'웹 스크롤'};
+const timers=[];const _si=window.setInterval.bind(window);
+const tick=(f,t)=>{const id=_si(f,t);timers.push(id);return id};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list=document.getElementById('list'),host=document.getElementById('host'),q=document.getElementById('q');
+let cur=0,order=M.map((_,i)=>i);
+function renderList(){
+  const t=q.value.trim().toLowerCase();
+  order=M.map((m,i)=>i).filter(i=>{const m=M[i];return !t||('m'+m[0]+' '+m[0]+' '+m[2]+' '+m[3]+' '+m[4]+' '+m[5]).toLowerCase().includes(t)});
+  let h='';
+  for(const g of Object.keys(GROUPS)){const ids=order.filter(i=>M[i][1]===g);if(!ids.length)continue;
+    h+=`<h2>${GROUPS[g]}</h2>`+ids.map(i=>`<button class="it" data-i="${i}" aria-current="${i===cur}"><b>M${M[i][0]}</b>${esc(M[i][2])}</button>`).join('')}
+  list.innerHTML=h||'<p class="none">찾는 모션이 없습니다. 다른 낱말로 찾아보세요.</p>';
 }
-let F='all';
-const q=document.getElementById('q'),cnt=document.getElementById('cnt'),empty=document.getElementById('empty');
-function apply(){const t=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('section[data-g]').forEach(s=>{let k=0;s.querySelectorAll('.card').forEach(c=>{const v=(F==='all'||s.dataset.g===F)&&(!t||c.dataset.text.includes(t));c.hidden=!v;if(v)k++});s.hidden=!k;n+=k});cnt.textContent=n+'개';empty.hidden=!!n}
-q.oninput=apply;
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
-apply();
-if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
+function show(i,push=true){
+  cur=i;timers.splice(0).forEach(clearInterval);
+  const [no,g,ko,en,use,pr,spec,demo,init]=M[i];
+  window.setInterval=tick;
+  host.innerHTML=`<div class="stage ${g==='web'?'web':''}"><div class="zoom">${demo}</div></div>`;
+  host.querySelectorAll('.toast,.snack').forEach(t=>host.querySelector('.stage').appendChild(t));
+  host.querySelectorAll('.hint').forEach(h=>{h.className='tip'});
+  const tip=host.querySelector('.tip');if(tip)host.querySelector('.stage').appendChild(tip);
+  host.style.setProperty('--sh',host.clientHeight+'px');
+  try{if(init)init(host)}catch(e){}
+  window.setInterval=_si;
+  document.getElementById('d-no').textContent='M'+no;
+  document.getElementById('d-nm').textContent=ko;
+  document.getElementById('d-en').textContent=en;
+  document.getElementById('d-g').textContent=GROUPS[g];
+  document.getElementById('d-use').textContent=use;
+  document.getElementById('d-pr').textContent=pr;
+  document.getElementById('d-spec').textContent=spec;
+  list.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+  const a=list.querySelector(`[data-i="${i}"]`);if(a&&innerWidth>860)a.scrollIntoView({block:'nearest'});
+  if(push){try{history.replaceState(null,'','#M'+no)}catch(e){}}
+}
+function step(d){const p=order.indexOf(cur);const n=order[(p<0?0:p+d+order.length)%order.length];if(n!=null)show(n)}
+list.addEventListener('click',e=>{const b=e.target.closest('.it');if(b)show(+b.dataset.i)});
+q.addEventListener('input',renderList);
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+document.getElementById('replay').onclick=()=>show(cur);
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+const cp=document.getElementById('cp');
+cp.onclick=async()=>{const m=M[cur];const txt=`[M${m[0]} ${m[2]}] ${m[5]} (${m[6]})`;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}cp.textContent=ok?'복사했어요':'복사가 막혔어요. 문장을 길게 눌러 선택하세요';setTimeout(()=>cp.textContent='요청 문장 복사',1600)};
+const fromHash=()=>{const h=location.hash.replace('#M','');const i=M.findIndex(m=>m[0]===h);return i<0?0:i};
+cur=fromHash();renderList();show(cur,false);
+addEventListener('hashchange',()=>show(fromHash(),false));
+}
 </script>
 </body>
 </html>
