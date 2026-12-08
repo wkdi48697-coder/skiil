@@ -12,6 +12,8 @@
 | `academy-guide` | Claude 사용법 강좌·튜토리얼 추천 | 〃 |
 | `discernment-nudge` | 답변 끝에 사실 확인용 후속 질문 2~3개 붙이기 | 〃 |
 | `ui-ux-pro-max` | UI/UX 디자인 지식 DB(스타일 80, 색상 팔레트 194, 폰트 조합 74, 차트 25) + 디자인 시스템·브랜드·배너·슬라이드·UI 스타일링 스킬 7개 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) v2.15.0 (MIT) |
+| `caveman` | 군더더기 없이 짧게 답하는 모드(코드·명령어·오류문은 그대로) + 커밋·리뷰·압축 스킬 22개 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) v5.1.0 (Apache-2.0, 공식 배포판 아님) |
+| `taste-skill` | 기업 웹사이트를 고급스럽게 만드는 스킬(실제 브라우저 점검 포함, 이미지 자산 40MB) | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) v2.5.1 (MIT) |
 
 `document-skills`·`example-skills`·`academy-guide`·`discernment-nudge` 는 anthropics/skills 원본 스킬을 플러그인별 폴더로 나눠 담았습니다(각 스킬의 LICENSE.txt·THIRD_PARTY_NOTICES.md 포함). `claude-api` 는 이름에 예약어(claude)가 들어가 claude.ai에서 경고가 나서 뺐습니다. Claude 앱에는 xlsx·docx·pptx·pdf 스킬이 이미 기본으로 들어 있으니, `document-skills`는 Claude Code 등 기본 스킬이 없는 곳에서만 설치하세요.
 

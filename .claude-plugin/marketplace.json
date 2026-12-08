@@ -35,6 +35,18 @@
       "source": "./plugins/ui-ux-pro-max",
       "version": "2.15.0",
       "description": "UI/UX design intelligence: 80 styles, 194 palettes, 74 font pairings, 25 charts, stack guidelines (from github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT)"
+    },
+    {
+      "name": "caveman",
+      "source": "./plugins/caveman",
+      "version": "5.1.0",
+      "description": "Ultra-compressed communication mode: cuts filler, keeps code, commands and exact errors (from github.com/JuliusBrussee/caveman, Apache-2.0). Not the official Caveman distribution."
+    },
+    {
+      "name": "taste-skill",
+      "source": "./plugins/taste-skill",
+      "version": "2.5.1",
+      "description": "Professional company websites with real-browser checks (from github.com/Leonxlnx/taste-skill v2.5.1, MIT)"
     }
   ]
 }
