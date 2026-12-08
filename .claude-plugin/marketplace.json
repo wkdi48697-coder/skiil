@@ -11,30 +11,15 @@
       "version": "7.0.2"
     },
     {
-      "name": "document-skills",
-      "source": "./plugins/document-skills",
-      "description": "Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities (from github.com/anthropics/skills, Apache-2.0)"
-    },
-    {
       "name": "example-skills",
       "source": "./plugins/example-skills",
-      "description": "Collection of example skills demonstrating various capabilities including skill creation, MCP building, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling (from github.com/anthropics/skills, Apache-2.0)"
-    },
-    {
-      "name": "academy-guide",
-      "source": "./plugins/academy-guide",
-      "description": "Recommends relevant Claude Academy courses, tutorials, and use cases when users ask how to use Claude (from github.com/anthropics/skills, Apache-2.0)"
-    },
-    {
-      "name": "discernment-nudge",
-      "source": "./plugins/discernment-nudge",
-      "description": "Appends two or three short follow-up questions after a substantive answer to help users check key facts, probe the reasoning, and notice missing context (from github.com/anthropics/skills, Apache-2.0)"
+      "description": "Work skills from github.com/anthropics/skills (Apache-2.0): internal-comms (사내 공지·보고 글쓰기), webapp-testing (웹앱 화면 자동 테스트)"
     },
     {
       "name": "ui-ux-pro-max",
       "source": "./plugins/ui-ux-pro-max",
       "version": "2.15.0",
-      "description": "UI/UX design intelligence: 80 styles, 194 palettes, 74 font pairings, 25 charts, stack guidelines (from github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT)"
+      "description": "UI/UX design intelligence (styles, palettes, font pairings, charts) + design-system, ui-styling (from github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT)"
     }
   ]
 }

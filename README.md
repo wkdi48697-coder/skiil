@@ -7,13 +7,16 @@
 | 플러그인 | 내용 | 출처 |
 |---|---|---|
 | `superpowers` | 브레인스토밍 → 설계 → 계획 → 서브에이전트 개발 → 코드 리뷰, TDD, 디버깅 스킬 15개 | [obra/superpowers](https://github.com/obra/superpowers) v7.0.2 (MIT 라이선스, © Jesse Vincent) |
-| `document-skills` | Excel·Word·PowerPoint·PDF 만들기/편집 (xlsx, docx, pptx, pdf) | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
-| `example-skills` | 스킬 만들기, 프론트엔드 디자인, 웹앱 테스트, MCP 서버 만들기, 사내 공지 글쓰기, 문서 공동작성, 테마·브랜드, 알고리즘 아트 등 12개 | 〃 |
-| `academy-guide` | Claude 사용법 강좌·튜토리얼 추천 | 〃 |
-| `discernment-nudge` | 답변 끝에 사실 확인용 후속 질문 2~3개 붙이기 | 〃 |
-| `ui-ux-pro-max` | UI/UX 디자인 지식 DB(스타일 80, 색상 팔레트 194, 폰트 조합 74, 차트 25) + 디자인 시스템·브랜드·배너·슬라이드·UI 스타일링 스킬 7개 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) v2.15.0 (MIT) |
+| `example-skills` | internal-comms(사내 공지·보고 글쓰기), webapp-testing(웹앱 화면 자동 테스트) | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) |
+| `ui-ux-pro-max` | UI/UX 디자인 지식 DB(스타일 80, 색상 팔레트 194, 폰트 조합 74, 차트 25) + design-system, ui-styling | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) v2.15.0 (MIT) |
 
-`document-skills`·`example-skills`·`academy-guide`·`discernment-nudge` 는 anthropics/skills 원본 스킬을 플러그인별 폴더로 나눠 담았습니다(각 스킬의 LICENSE.txt·THIRD_PARTY_NOTICES.md 포함). `claude-api` 는 이름에 예약어(claude)가 들어가 claude.ai에서 경고가 나서 뺐습니다. Claude 앱에는 xlsx·docx·pptx·pdf 스킬이 이미 기본으로 들어 있으니, `document-skills`는 Claude Code 등 기본 스킬이 없는 곳에서만 설치하세요.
+### 정리하면서 뺀 것 (2026-12-08)
+- Claude 앱 기본 스킬과 겹침: xlsx·docx·pptx·pdf(document-skills), skill-creator, frontend-design
+- 업무와 무관: algorithmic-art, slack-gif-creator, canvas-design, theme-factory, brand-guidelines(Anthropic 브랜드용), mcp-builder, academy-guide
+- 다른 기능과 겹침: doc-coauthoring·web-artifacts-builder(Claude 문서·아티팩트 기능), ui-ux-pro-max의 slides(Slides 기능)·brand·banner-design·design(외부 AI 로고 생성 API 필요), discernment-nudge(모든 답변에 질문을 덧붙임)
+- claude-api: 스킬 이름의 예약어(claude) 때문에 claude.ai 경고
+
+지운 파일은 git 기록에 남아 있어 언제든 되살릴 수 있습니다.
 
 ## Claude에서 쓰는 방법
 
