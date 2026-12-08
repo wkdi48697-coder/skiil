@@ -1,6 +1,6 @@
 {
   "name": "example-skills",
-  "description": "Work skills from github.com/anthropics/skills (Apache-2.0): internal-comms (사내 공지·보고 글쓰기), webapp-testing (웹앱 화면 자동 테스트)",
+  "description": "Collection of example skills demonstrating various capabilities including skill creation, MCP building, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling",
   "version": "1.0.0",
   "author": {
     "name": "Anthropic"

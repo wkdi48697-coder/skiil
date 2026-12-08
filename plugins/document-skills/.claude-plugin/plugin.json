@@ -1,0 +1,10 @@
+{
+  "name": "document-skills",
+  "description": "Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anthropic"
+  },
+  "homepage": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0"
+}
