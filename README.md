@@ -12,6 +12,7 @@
 | `claude-api` | Claude API·SDK로 앱 만들기 | 〃 |
 | `academy-guide` | Claude 사용법 강좌·튜토리얼 추천 | 〃 |
 | `discernment-nudge` | 답변 끝에 사실 확인용 후속 질문 2~3개 붙이기 | 〃 |
+| `ui-ux-pro-max` | UI/UX 디자인 지식 DB(스타일 80, 색상 팔레트 194, 폰트 조합 74, 차트 25) + 디자인 시스템·브랜드·배너·슬라이드·UI 스타일링 스킬 7개 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) v2.15.0 (MIT) |
 
 `plugins/anthropic-skills/` 는 anthropics/skills 원본 그대로입니다(라이선스 파일·THIRD_PARTY_NOTICES.md 포함). Claude 앱에는 xlsx·docx·pptx·pdf 스킬이 이미 기본으로 들어 있으니, `document-skills`는 Claude Code 등 기본 스킬이 없는 곳에서만 설치하세요.
 

@@ -68,6 +68,12 @@
       "skills": [
         "./skills/discernment-nudge"
       ]
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./plugins/ui-ux-pro-max",
+      "version": "2.15.0",
+      "description": "UI/UX design intelligence: 80 styles, 194 palettes, 74 font pairings, 25 charts, stack guidelines (from github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT)"
     }
   ]
 }
