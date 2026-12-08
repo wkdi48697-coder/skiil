@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션 사전 45</title>
+<meta name="claude:search" content="앱과 웹에서 쓰는 UI 모션 45가지를 번호로 정리한 사전. 카드마다 실제로 움직이는 데모, 쓰는 상황, AI에게 붙여 넣을 요청 문장과 시간·곡선 사양이 있고 문장을 복사할 수 있다. 분류 필터와 검색이 있는 밝은 카드형 레퍼런스 페이지로, 애니메이션 치트시트나 마이크로 인터랙션 모음과 비슷하다.">
+<style>:root{color-scheme:light}</style>
+<style>
+:root{
+  --bg:#f6f6f4;--panel:#fff;--ink:#16181d;--muted:#5d6270;--line:#e4e4e0;--soft:#eef0f3;
+  --blue:#2563eb;--red:#e5484d;--yellow:#f5b301;--green:#16a34a;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);
+  --r:14px;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+header h1{font-size:clamp(28px,4vw,40px);margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted);max-width:44em}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:14px 0;margin:20px 0 8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.bar input{flex:1 1 220px;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.bar input:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--muted);min-height:34px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.count{font-size:13px;color:var(--muted)}
+details.rules{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0 18px;margin:16px 0 24px}
+details.rules summary{cursor:pointer;padding:14px 0;font-weight:600}
+details.rules ul{margin:0 0 16px;padding-left:1.2em;color:var(--muted);font-size:14px}
+details.rules code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
+h2.grp{font-size:18px;margin:32px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2.grp span{font-size:13px;color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.stage{height:150px;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.top{display:flex;align-items:baseline;gap:8px}
+.no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue);font-size:14px}
+.nm{font-weight:650}
+.en{color:var(--muted);font-size:12.5px;margin-left:auto}
+.use{font-size:13.5px;color:var(--muted);margin:0}
+.prompt{font-size:13.5px;background:#f8f9fb;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:4px 0 0}
+.spec{font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+.copy{align-self:flex-start;margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:8px;font:inherit;font-size:13px;padding:6px 10px;cursor:pointer;min-height:34px;transition:transform 120ms var(--ease-out)}
+.copy:active{transform:scale(.97)}
+.hint{position:absolute;bottom:6px;right:8px;font-size:11px;color:var(--muted)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+
+/* ---- demos ---- */
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid #c9d6f7;border-top-color:var(--blue);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.sk{width:180px;display:grid;gap:8px}
+.sk i{display:block;height:12px;border-radius:6px;background:#dcdfe5}
+.sk i.b{height:54px;border-radius:10px}
+.sk.pulse i{animation:skp 1.4s ease-in-out infinite}
+@keyframes skp{50%{opacity:.5}}
+.sk.shim i{background:linear-gradient(90deg,#dcdfe5 30%,#f3f4f7 50%,#dcdfe5 70%) 0 0/300% 100%;animation:shm 1.2s linear infinite}
+@keyframes shm{from{background-position:100% 0}to{background-position:0 0}}
+.pdot{width:14px;height:14px;border-radius:50%;background:var(--blue);position:relative}
+.pdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--blue);animation:ring 1.6s var(--ease-out) infinite}
+@keyframes ring{from{transform:scale(1);opacity:.5}to{transform:scale(4);opacity:0}}
+.ptr{width:170px;height:118px;background:#fff;border-radius:10px;overflow:hidden;position:relative}
+.ptr .sp{position:absolute;top:10px;left:50%;margin-left:-11px;width:22px;height:22px;border-width:2px}
+.ptr .list{animation:pull 2.6s var(--ease-io) infinite;background:#fff;position:relative}
+.ptr .list i{display:block;height:22px;margin:6px 10px;border-radius:6px;background:var(--soft)}
+@keyframes pull{0%,10%{transform:none}35%,70%{transform:translateY(40px)}90%,100%{transform:none}}
+.inf{width:170px;height:118px;background:#fff;border-radius:10px;overflow:hidden;position:relative}
+.inf .track{animation:infs 3s linear infinite}
+.inf .track i{display:block;height:22px;margin:6px 10px;border-radius:6px;background:var(--soft)}
+.inf .sp{position:absolute;bottom:6px;left:50%;margin-left:-8px;width:16px;height:16px;border-width:2px}
+@keyframes infs{to{transform:translateY(-84px)}}
+.bub{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px;display:flex;gap:5px}
+.bub i,.dl i{width:7px;height:7px;border-radius:50%;background:#9aa1ad;display:block}
+.bub i{animation:hop 1.2s var(--ease-out) infinite}
+.bub i:nth-child(2){animation-delay:.15s}.bub i:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+.btn{border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:0 20px;height:44px;min-width:130px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:transform 140ms var(--ease-out),opacity 140ms}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.75;cursor:default}
+.dl{display:flex;gap:5px}
+.dl i{background:#fff;animation:dsc 1s ease-in-out infinite}
+.dl i:nth-child(2){animation-delay:.15s}.dl i:nth-child(3){animation-delay:.3s}
+@keyframes dsc{0%,100%{transform:scale(.6);opacity:.6}40%{transform:scale(1);opacity:1}}
+.pg{display:flex;gap:6px}
+.pg i{width:8px;height:8px;border-radius:4px;background:#c4c8d0;transition:width 250ms var(--ease-out),background 250ms}
+.pg i.on{width:24px;background:var(--blue)}
+.ico{position:relative;width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.badge{position:absolute;top:-6px;right:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid var(--soft)}
+.badge.pop{animation:pop 300ms var(--ease-out)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:none}}
+.rdot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.thumb{width:170px;height:100px;border-radius:10px;background:linear-gradient(135deg,#334155,#64748b);position:relative}
+.live{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;display:flex;align-items:center;gap:5px;letter-spacing:.04em}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.pb{width:190px}
+.pb .tr{height:6px;border-radius:3px;background:#d8dce3;overflow:hidden}
+.pb .fl{height:100%;width:0;background:var(--blue);border-radius:3px}
+.pb .lb{font-size:12px;color:var(--muted);text-align:right;margin-top:6px;font-variant-numeric:tabular-nums}
+.ind{width:190px;height:6px;border-radius:3px;background:#d8dce3;overflow:hidden;position:relative}
+.ind i{position:absolute;top:0;bottom:0;width:35%;background:var(--blue);border-radius:3px;animation:indm 1.4s var(--ease-io) infinite}
+@keyframes indm{from{left:-35%}to{left:100%}}
+.steps{display:flex;gap:6px;width:190px}
+.steps i{flex:1;height:6px;border-radius:3px;background:#d8dce3;position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 300ms var(--ease-out)}
+.steps i.on::after{transform:none}
+.circ{position:relative;width:76px;height:76px}
+.circ svg{transform:rotate(-90deg)}
+.circ b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.art{width:190px;height:118px;background:#fff;border-radius:10px;overflow:auto;position:relative;scrollbar-width:thin}
+.art .sline{position:sticky;top:0;height:3px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.art p{margin:8px 10px;font-size:11px;color:var(--muted)}
+.chk svg{width:64px;height:64px}
+.chk path{stroke-dasharray:40;stroke-dashoffset:40}
+.chk.go circle{animation:cin 300ms var(--ease-out) both}
+.chk.go path{animation:draw 400ms var(--ease-out) 200ms forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes cin{from{transform:scale(.6);opacity:0}}
+.chk circle{transform-origin:center}
+.cb{display:flex;flex-direction:column;gap:10px}
+.cb label{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:14px;min-height:28px}
+.cb input{position:absolute;opacity:0}
+.cb .bx{width:22px;height:22px;border-radius:6px;border:2px solid #aab0bb;display:grid;place-items:center;transition:background 150ms,border-color 150ms}
+.cb .bx svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none}
+.cb .bx path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset 220ms var(--ease-out) 60ms}
+.cb input:checked+.bx{background:var(--blue);border-color:var(--blue)}
+.cb input:checked+.bx path{stroke-dashoffset:0}
+.cb input:focus-visible+.bx{outline:2px solid var(--blue);outline-offset:2px}
+.conf{position:absolute;width:7px;height:10px;top:50%;left:50%;border-radius:2px;pointer-events:none}
+.toast,.snack{position:absolute;left:50%;bottom:12px;transform:translate(-50%,20px);opacity:0;background:#1f2329;color:#fff;font-size:13px;padding:9px 14px;border-radius:10px;white-space:nowrap;transition:transform 300ms var(--ease-out),opacity 200ms;display:flex;gap:12px;align-items:center}
+.toast.on,.snack.on{transform:translate(-50%,0);opacity:1}
+.snack button{background:none;border:0;color:#8fb4ff;font:inherit;font-weight:700;cursor:pointer;padding:4px}
+.small{background:#fff;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer;min-height:36px}
+.otp{width:170px;height:44px;border:2px solid #c9ced8;border-radius:10px;background:#fff;font:inherit;text-align:center;letter-spacing:.3em;font-size:16px}
+.otp.bad{border-color:var(--red);animation:shake 360ms var(--ease-out)}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.heart{background:none;border:0;cursor:pointer;padding:8px;display:grid;place-items:center}
+.heart svg{width:34px;height:34px;stroke:var(--ink);stroke-width:1.8;fill:transparent;transition:fill 150ms,stroke 150ms}
+.heart.on svg{fill:var(--red);stroke:var(--red)}
+.heart.bump svg{animation:pop 320ms var(--ease-out)}
+.photo{width:170px;height:118px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:grid;place-items:center;cursor:pointer;user-select:none;position:relative}
+.photo svg.big{width:56px;height:56px;fill:#fff;opacity:0;transform:scale(.5)}
+.photo svg.big.go{animation:bigh 800ms var(--ease-out)}
+@keyframes bigh{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.1)}45%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1)}}
+.photo .sm{position:absolute;bottom:6px;left:8px;width:20px;height:20px;fill:transparent;stroke:#fff;stroke-width:2}
+.photo .sm.on{fill:#fff}
+.bm svg{width:30px;height:30px;stroke:var(--ink);stroke-width:1.8;fill:transparent;transition:fill 150ms,stroke 150ms,transform 250ms var(--ease-out)}
+.bm.on svg{fill:var(--blue);stroke:var(--blue);transform:translateY(3px)}
+.stars{display:flex;gap:4px}
+.stars button{background:none;border:0;padding:4px;cursor:pointer}
+.stars svg{width:28px;height:28px;fill:#d5d8de;transition:fill 150ms,transform 200ms var(--ease-out)}
+.stars button.on svg{fill:var(--yellow);transform:scale(1.08)}
+.roll{display:flex;align-items:center;gap:10px}
+.digits{display:flex;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;height:40px;overflow:hidden;line-height:40px}
+.digits span{display:block;height:40px;overflow:hidden}
+.digits span i{display:block;font-style:normal;transition:transform 450ms var(--ease-out)}
+.wish{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px 7px 10px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.wish svg{width:20px;height:20px;stroke:var(--ink);stroke-width:1.8;fill:transparent;transition:fill 150ms,stroke 150ms}
+.wish.on svg{fill:var(--red);stroke:var(--red);animation:pop 300ms var(--ease-out)}
+.sw{width:52px;height:30px;border-radius:15px;background:#c4c8d0;border:0;position:relative;cursor:pointer;transition:background 200ms}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform 250ms var(--ease-out)}
+.sw[aria-checked=true]{background:var(--blue)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+.sg{position:relative;display:flex;background:#dfe2e7;border-radius:10px;padding:3px;width:200px}
+.sg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.1);transition:transform 250ms var(--ease-out)}
+.sg button{flex:1;position:relative;border:0;background:none;font:inherit;font-size:14px;padding:7px 0;cursor:pointer;min-height:34px}
+.rd{display:flex;flex-direction:column;gap:8px}
+.rd label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer;min-height:28px}
+.rd input{position:absolute;opacity:0}
+.rd .o{width:20px;height:20px;border-radius:50%;border:2px solid #aab0bb;display:grid;place-items:center;transition:border-color 150ms}
+.rd .o::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);transform:scale(0);transition:transform 200ms var(--ease-out)}
+.rd input:checked+.o{border-color:var(--blue)}
+.rd input:checked+.o::after{transform:scale(1)}
+.rd input:focus-visible+.o{outline:2px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;width:210px;justify-content:center}
+.chips button{border:1px solid #cdd1d8;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;transition:background 150ms,color 150ms,border-color 150ms;min-height:32px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs{position:relative;display:flex;width:210px;border-bottom:1px solid #d5d8de}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:14px;padding:9px 0;cursor:pointer;color:var(--muted);min-height:40px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.tabs .ul{position:absolute;bottom:-1px;left:0;height:2px;width:33.333%;background:var(--blue);transition:transform 250ms var(--ease-out)}
+.stp{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:6px}
+.stp button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.stp button:disabled{opacity:.35;cursor:default}
+.stp b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}
+/* web demos: scroll boxes */
+.sbox{width:100%;height:150px;overflow-y:auto;background:#fff;position:relative;scrollbar-width:thin}
+.sbox .pad{height:60px}
+.blk{margin:10px 14px;height:46px;border-radius:8px;background:var(--soft)}
+.fu{opacity:0;transform:translateY(16px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.fu.in{opacity:1;transform:none}
+.si{opacity:0;transform:scale(.92);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.si.in{opacity:1;transform:none}
+.st .blk{opacity:0;transform:translateY(12px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
+.st.in .blk{opacity:1;transform:none}
+.st.in .blk:nth-child(2){transition-delay:60ms}.st.in .blk:nth-child(3){transition-delay:120ms}.st.in .blk:nth-child(4){transition-delay:180ms}
+.par{position:relative;height:110px;margin:10px 14px;border-radius:10px;overflow:hidden}
+.par .bg{position:absolute;inset:-40px 0;background:repeating-linear-gradient(135deg,#94a3b8 0 14px,#cbd5e1 14px 28px)}
+.par .fg{position:absolute;left:14px;bottom:12px;background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600}
+.sh{position:sticky;top:0;z-index:2;background:#fff;padding:10px 14px;font-size:13px;font-weight:600;border-bottom:1px solid transparent;transition:box-shadow 200ms,padding 200ms}
+.sh.stuck{box-shadow:0 2px 8px rgba(0,0,0,.08);padding:6px 14px}
+.hz{height:150px;overflow-y:auto;background:#fff;position:relative}
+.hz .tall{height:420px}
+.hz .pin{position:sticky;top:0;height:150px;overflow:hidden;display:flex;align-items:center}
+.hz .row{display:flex;gap:10px;padding-left:14px}
+.hz .row i{flex:0 0 120px;height:90px;border-radius:10px;background:var(--soft)}
+.hz .row i:nth-child(odd){background:#dbe4fb}
+.tr2{font-size:18px;font-weight:700;margin:10px 14px;line-height:1.3}
+.tr2 span{display:inline-block;overflow:hidden;vertical-align:top}
+.tr2 span i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform 600ms var(--ease-out)}
+.tr2.in span i{transform:none}
+.tr2.in span:nth-child(2) i{transition-delay:80ms}.tr2.in span:nth-child(3) i{transition-delay:160ms}
+.wpb{position:sticky;top:0;height:3px;background:var(--blue);transform-origin:left;transform:scaleX(0);z-index:3}
+.mq{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.mq .in{display:flex;gap:10px;width:max-content;animation:mqm 10s linear infinite}
+.mq .in i{width:70px;height:36px;border-radius:8px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);border:1px solid var(--line)}
+@keyframes mqm{to{transform:translateX(-50%)}}
+.mq:hover .in{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  .rm{display:block}
+}
+.rm{display:none;font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>모션 사전 45</h1>
+  <p>앱 속 모션 36개와 웹 스크롤 모션 9개를 번호로 정리했습니다. 각 카드를 눌러 보면 실제로 움직이고, “요청 문장 복사”로 AI에게 바로 붙여 넣을 수 있습니다. 작업을 맡길 때 번호로 불러도 됩니다(예: “M22 토스트 넣어 줘”).</p>
+  <p class="rm">이 기기는 ‘동작 줄이기’가 켜져 있어 데모가 정지된 모습으로 보입니다.</p>
+</header>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="이름·용도로 찾기 (예: 로딩, 좋아요, 스크롤)" aria-label="모션 찾기">
+  <div class="seg" role="group" aria-label="분류">
+    <button data-f="all" aria-pressed="true">전체</button>
+    <button data-f="load" aria-pressed="false">로딩·대기</button>
+    <button data-f="status" aria-pressed="false">상태·진행</button>
+    <button data-f="feedback" aria-pressed="false">피드백</button>
+    <button data-f="react" aria-pressed="false">반응</button>
+    <button data-f="control" aria-pressed="false">선택 컨트롤</button>
+    <button data-f="web" aria-pressed="false">웹 스크롤</button>
+  </div>
+  <span class="count" id="cnt"></span>
+</div>
+
+<details class="rules">
+  <summary>모든 모션에 공통으로 적용하는 기준</summary>
+  <ul>
+    <li>하루에 수백 번 쓰는 동작(단축키, 명령창)에는 모션을 넣지 않습니다. 첫 구매·완료처럼 드문 순간에만 화려하게 씁니다.</li>
+    <li>곡선: 들어올 때 <code>cubic-bezier(0.23,1,0.32,1)</code>(강한 ease-out), 화면 안에서 이동할 때 <code>cubic-bezier(0.77,0,0.175,1)</code>. UI에 ease-in은 쓰지 않습니다.</li>
+    <li>시간: 버튼 눌림 100–160ms, 툴팁 125–200ms, 드롭다운 150–250ms, 모달·시트·토스트 200–500ms. 그 밖의 UI는 300ms를 넘기지 않습니다.</li>
+    <li>여러 개가 함께 들어올 때는 30–80ms씩 엇갈려(스태거) 들어오게 합니다. <code>scale(0)</code>에서 시작하지 않고 0.9 안팎에서 시작합니다.</li>
+    <li>transform과 opacity만 움직입니다(width·height·top은 피함). ‘동작 줄이기’ 설정이면 움직임을 끄거나 페이드로 바꿉니다.</li>
+  </ul>
+</details>
+
+<div id="groups"></div>
+<p class="empty" id="empty" hidden>찾는 모션이 없습니다.</p>
+</div>
+
+<script>
+const H='<path d="M12 21s-7.5-4.6-9.6-9.1C1 8.6 3 5 6.6 5c2.2 0 3.6 1.3 5.4 3.3C13.8 6.3 15.2 5 17.4 5 21 5 23 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/>';
+const heart=(c='')=>`<svg viewBox="0 0 24 24" class="${c}">${H}</svg>`;
+const bell='<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+const chat='<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+const star='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
+const lines=n=>Array.from({length:n},()=>'<i></i>').join('');
+const blks=n=>Array.from({length:n},()=>'<div class="blk"></div>').join('');
+
+const GROUPS={load:'로딩·대기',status:'상태·진행',feedback:'완료·피드백',react:'반응·좋아요',control:'선택 컨트롤',web:'웹 스크롤 모션'};
+
+/* id, group, 이름, English, 언제 쓰나, 요청 문장(직접 작성), 사양, 데모 HTML, 초기화 함수 */
+const M=[
+['01','load','스피너','Spinner','저장·결제 직후처럼 짧게 기다릴 때','저장 버튼을 누르면 화면 가운데에 파란 원형 스피너를 보여 주고, 처리가 끝나는 즉시 없애 줘.','회전 0.8s linear 반복',`<div class="spin"></div>`],
+['02','load','스켈레톤','Skeleton','화면 틀이 정해진 목록을 불러올 때','상품 목록이 로딩되는 동안 실제 카드와 같은 모양의 회색 스켈레톤을 먼저 깔고, 천천히 옅어졌다 짙어지게 해 줘.','opacity 1→0.5 1.4s 반복',`<div class="sk pulse"><i class="b"></i><i></i><i style="width:60%"></i></div>`],
+['03','load','시머','Shimmer','스켈레톤이 멈춘 화면처럼 보이지 않게','스켈레톤 위로 밝은 띠가 왼쪽에서 오른쪽으로 1.2초 간격으로 지나가는 시머를 얹어 줘.','그라데이션 위치 이동 1.2s linear',`<div class="sk shim"><i class="b"></i><i></i><i style="width:60%"></i></div>`],
+['04','status','펄스','Pulse','내 위치·녹음 중처럼 지금 살아 있음을 알릴 때','지도에서 내 위치 점 둘레로 파란 원이 번져 나가며 사라지는 펄스를 계속 반복해 줘.','scale 1→4, opacity .5→0, 1.6s ease-out',`<div class="pdot"></div>`],
+['05','load','당겨서 새로고침','Pull to refresh','피드·목록을 최신으로 다시 받을 때','목록 맨 위에서 아래로 끌어내리면 위쪽에 스피너가 드러나고, 손을 떼면 새로고침되게 해 줘.','끌기 거리에 비례, 놓으면 300ms 복귀',`<div class="ptr"><div class="spin sp"></div><div class="list">${lines(4)}</div></div>`],
+['06','load','무한 스크롤','Infinite scroll','끝없는 피드·검색 결과','목록 끝에 거의 닿으면 다음 20개를 자동으로 붙이고, 불러오는 동안 맨 아래에 작은 스피너를 보여 줘.','끝 300px 전에 미리 요청',`<div class="inf"><div class="track">${lines(10)}</div><div class="spin sp"></div></div>`],
+['07','status','타이핑 인디케이터','Typing indicator','채팅에서 상대가 답장을 쓰는 중일 때','상대가 입력하는 동안 말풍선 안에서 점 세 개가 순서대로 통통 튀게 보여 줘.','점마다 150ms 지연, 1.2s 반복',`<div class="bub"><i></i><i></i><i></i></div>`],
+['08','load','점 로딩','Dot loader','버튼 안처럼 좁은 곳에서 기다릴 때','버튼 글자 대신 점 세 개가 차례로 커졌다 작아지는 점 로딩을 넣어 줘.','scale .6→1, 점마다 150ms 지연',`<button class="btn" tabindex="-1"><span class="dl"><i></i><i></i><i></i></span></button>`],
+['09','status','페이지 인디케이터','Page indicator','넘기는 배너·온보딩 화면','배너 아래에 점 인디케이터를 두고, 현재 페이지 점만 가로로 길어진 파란 알약 모양이 되게 해 줘.','width 8→24px 250ms ease-out',`<div class="pg"><i class="on"></i><i></i><i></i><i></i></div>`,el=>{let k=0;const d=el.querySelectorAll('.pg i');setInterval(()=>{d[k].classList.remove('on');k=(k+1)%d.length;d[k].classList.add('on')},1400)}],
+['10','status','알림 배지','Notification badge','안 읽은 알림·장바구니 개수','종 아이콘 오른쪽 위에 빨간 숫자 배지를 달고, 숫자가 바뀔 때마다 톡 튀어 오르게 해 줘.','scale .6→1.15→1 300ms','<div class="ico">'+bell+'<span class="badge">3</span></div><span class="hint">눌러 보세요</span>',el=>{let n=3;const b=el.querySelector('.badge');el.querySelector('.stage').onclick=()=>{b.textContent=++n;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}],
+['11','status','닷','Dot','숫자 없이 새 소식만 알릴 때','새 메시지가 오면 채팅 아이콘 오른쪽 위에 숫자 없는 작은 빨간 점을 띄워 줘.','지름 8–10px, 흰 테두리 2px','<div class="ico">'+chat+'<span class="rdot"></span></div>'],
+['12','status','라이브 배지','Live badge','생방송·실시간 이벤트 표시','썸네일 왼쪽 위에 빨간 LIVE 배지를 붙이고, 글자 앞 흰 점이 느리게 깜빡이게 해 줘.','점 opacity 1→.2 1.4s 반복',`<div class="thumb"><span class="live"><i></i>LIVE</span></div>`],
+['13','status','진행 바','Progress bar','올리기·내려받기처럼 진행률을 알 때','사진을 올리는 동안 위쪽 파란 막대가 0%에서 100%까지 차오르고, 오른쪽 끝에 퍼센트를 같이 보여 줘.','실제 진행률에 맞춰 width, 숫자 tabular',`<div class="pb"><div class="tr"><div class="fl"></div></div><div class="lb">0%</div></div>`,el=>{let p=0;const f=el.querySelector('.fl'),l=el.querySelector('.lb');setInterval(()=>{p=p>=100?0:p+4;f.style.width=p+'%';l.textContent=p+'%'},120)}],
+['14','status','무한 진행','Indeterminate progress','얼마나 걸릴지 모르는 작업','남은 시간을 모르는 작업이면 짧은 파란 막대가 트랙 위를 왼쪽에서 오른쪽으로 계속 흘러가게 해 줘.','1.4s ease-in-out 반복',`<div class="ind"><i></i></div>`],
+['15','status','단계 표시','Step indicator','주문·예약처럼 여러 단계로 나뉜 흐름','예약 화면 위에 알약 막대 세 개로 단계를 표시하고, 지금 단계까지만 파랗게 채워 줘.','scaleX 0→1 300ms ease-out',`<div class="steps"><i></i><i></i><i></i></div>`,el=>{let k=0;const s=el.querySelectorAll('.steps i');setInterval(()=>{k=(k+1)%4;s.forEach((x,i)=>x.classList.toggle('on',i<k))},1000)}],
+['16','status','원형 진행','Circular progress','좁은 자리에 진행률을 보여 줄 때','가운데 퍼센트 숫자를 두고 둘레의 파란 원이 차오르는 원형 진행 표시를 만들어 줘.','stroke-dashoffset, 숫자 tabular',`<div class="circ"><svg width="76" height="76"><circle cx="38" cy="38" r="32" stroke="#d8dce3" stroke-width="6" fill="none"/><circle class="arc" cx="38" cy="38" r="32" stroke="#2563eb" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201"/></svg><b>0%</b></div>`,el=>{let p=0;const a=el.querySelector('.arc'),b=el.querySelector('.circ b');setInterval(()=>{p=p>=100?0:p+5;a.style.strokeDashoffset=201-201*p/100;b.textContent=p+'%'},150)}],
+['17','status','스크롤 진행 바','Scroll progress bar','긴 글·상세 페이지를 읽을 때','글을 아래로 내릴수록 화면 맨 위의 얇은 파란 선이 왼쪽부터 차오르게 해 줘.','scaleX = 스크롤 비율',`<div class="art"><div class="sline"></div>${'<p>본문 내용이 이어지는 긴 글입니다. 스크롤해 보세요.</p>'.repeat(9)}</div><span class="hint">안에서 스크롤</span>`,el=>{const a=el.querySelector('.art'),l=el.querySelector('.sline');a.onscroll=()=>{l.style.transform=`scaleX(${a.scrollTop/(a.scrollHeight-a.clientHeight)})`}}],
+['18','feedback','버튼 로딩','Button loading','버튼을 누르고 결과를 기다릴 때','결제하기를 누르면 버튼 글자 자리에서 작은 스피너가 돌고, 끝날 때까지 다시 누르지 못하게 막아 줘.','폭 고정, disabled, 눌림 scale .97',`<button class="btn">결제하기</button>`,el=>{const b=el.querySelector('.btn');b.onclick=()=>{b.disabled=true;b.innerHTML='<span class="spin" style="width:18px;height:18px;border-width:2px;border-color:#ffffff66;border-top-color:#fff"></span>';setTimeout(()=>{b.disabled=false;b.textContent='결제하기'},1500)}}],
+['19','feedback','체크 그리기','Check draw','주문 완료처럼 일이 끝났음을 확인시킬 때','주문이 끝나면 파란 원 안에 흰 체크 표시가 0.5초 동안 그려지는 애니메이션을 보여 줘.','원 300ms + 선 400ms(200ms 뒤)',`<div class="chk"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#2563eb"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="hint">눌러서 다시</span>`,el=>{const c=el.querySelector('.chk');const go=()=>{c.classList.remove('go');void c.offsetWidth;c.classList.add('go')};go();el.querySelector('.stage').onclick=go}],
+['20','control','체크박스','Checkbox','여러 항목을 고를 때','체크박스를 누르면 네모가 파랗게 채워지고 그 안에 체크 표시가 그려지게 해 줘.','배경 150ms + 체크 선 220ms',`<div class="cb"><label><input type="checkbox" checked><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span>이용약관 동의</label><label><input type="checkbox"><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span>마케팅 수신</label></div>`],
+['21','feedback','컨페티','Confetti','첫 구매처럼 축하할 순간(드물게)','첫 구매를 마치면 화면 위로 색종이가 터졌다가 1초 안에 사라지게 해 줘.','조각 30–40개, 1s 안에 종료',`<button class="small">축하 터뜨리기</button>`,el=>{const s=el.querySelector('.stage');el.querySelector('.small').onclick=()=>{const cs=['#2563eb','#e5484d','#f5b301','#16a34a','#a855f7'];for(let i=0;i<36;i++){const c=document.createElement('i');c.className='conf';c.style.background=cs[i%5];s.appendChild(c);const a=Math.random()*Math.PI*2,d=60+Math.random()*80;c.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-30}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(0.23,1,0.32,1)'}).onfinish=()=>c.remove()}}}],
+['22','feedback','토스트','Toast','저장·찜처럼 가볍게 알리고 사라질 때','찜하면 화면 아래에 “저장했어요” 토스트를 띄우고 2초 뒤에 저절로 사라지게 해 줘.','아래에서 20px 올라옴 300ms, 2s 유지',`<button class="small">찜하기</button><div class="toast">저장했어요</div>`,el=>{const t=el.querySelector('.toast');let h;el.querySelector('.small').onclick=()=>{t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),2000)}}],
+['23','feedback','스낵바','Snackbar','삭제처럼 되돌릴 수 있어야 할 때','항목을 지우면 아래에 “삭제했어요” 스낵바와 되돌리기 버튼을 4초 동안 보여 줘.','4s 유지, 되돌리기 누르면 즉시 닫힘',`<button class="small">삭제하기</button><div class="snack">삭제했어요<button>되돌리기</button></div>`,el=>{const t=el.querySelector('.snack');let h;el.querySelector('.small').onclick=()=>{t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),4000)};t.querySelector('button').onclick=()=>{t.classList.remove('on')}}],
+['24','feedback','흔들기','Shake','잘못 입력했음을 바로 알릴 때','인증번호가 틀리면 입력칸을 좌우로 짧게 세 번 흔들고 테두리를 빨간색으로 바꿔 줘.','±6px 3회 360ms',`<input class="otp" value="1234" aria-label="인증번호" readonly><span class="hint">눌러 보세요</span>`,el=>{const o=el.querySelector('.otp');el.querySelector('.stage').onclick=()=>{o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad')}}],
+['25','react','좋아요 버튼','Like button','게시물·리뷰에 공감 표시','하트를 누르면 빨갛게 채워지면서 살짝 커졌다가 원래 크기로 돌아오게 해 줘.','scale .6→1.15→1 320ms',`<button class="heart" aria-pressed="false" aria-label="좋아요">${heart()}</button>`,el=>{const b=el.querySelector('.heart');b.onclick=()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.remove('bump');void b.offsetWidth;if(on)b.classList.add('bump')}}],
+['26','react','더블 탭 좋아요','Double-tap like','사진 위에서 바로 좋아요','사진을 두 번 탭하면 가운데에 큰 흰 하트가 떴다 사라지고, 좋아요가 눌린 상태로 바뀌게 해 줘.','큰 하트 800ms 후 사라짐',`<div class="photo">${heart('big')}${heart('sm')}</div><span class="hint">두 번 누르세요</span>`,el=>{const p=el.querySelector('.photo'),b=p.querySelector('.big'),s=p.querySelector('.sm');p.ondblclick=()=>{s.classList.add('on');b.classList.remove('go');void b.getBoundingClientRect();b.classList.add('go')}}],
+['27','react','북마크','Bookmark','나중에 다시 볼 것을 저장할 때','북마크 아이콘을 누르면 파랗게 채워지면서 아래로 살짝 내려앉게 해 줘.','translateY 3px 250ms',`<button class="heart bm" aria-pressed="false" aria-label="북마크"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>`,el=>{const b=el.querySelector('.bm');b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on)}}],
+['28','react','별점','Star rating','리뷰 점수를 매길 때','별 다섯 개 중 누른 별까지 왼쪽부터 차례로 노랗게 채워지는 별점을 만들어 줘.','별마다 40ms 지연',`<div class="stars">${[1,2,3,4,5].map(n=>`<button aria-label="${n}점">${star}</button>`).join('')}</div>`,el=>{const bs=[...el.querySelectorAll('.stars button')];bs.forEach((b,i)=>b.onclick=()=>bs.forEach((x,j)=>{x.style.transitionDelay='';x.querySelector('svg').style.transitionDelay=(j*40)+'ms';x.classList.toggle('on',j<=i)}))}],
+['29','react','숫자 롤링','Number rolling','좋아요 수·가격처럼 숫자가 바뀔 때','좋아요 수가 바뀌면 각 자릿수가 위로 굴러 올라가며 새 숫자로 바뀌게 해 줘.','자릿수별 translateY 450ms',`<div class="roll"><div class="digits"></div><button class="small">+1</button></div>`,el=>{const d=el.querySelector('.digits');let n=1298;const render=()=>{const s=String(n);while(d.children.length<s.length){const sp=document.createElement('span');sp.innerHTML='<i>'+[...'0123456789'].join('<br>')+'</i>';d.prepend(sp)}[...s].forEach((c,i)=>{d.children[i].firstChild.style.transform=`translateY(${-40*+c}px)`})};render();el.querySelector('.small').onclick=()=>{n+=Math.ceil(Math.random()*9);render()}}],
+['30','react','찜 버튼','Wishlist button','숙소·상품을 담아 둘 때','숙소 카드의 찜 버튼을 누르면 하트가 채워지고 글자가 “찜했어요”로 바뀌게 해 줘.','하트 pop 300ms + 글자 교체',`<button class="wish" aria-pressed="false">${heart()}<span>찜하기</span></button>`,el=>{const b=el.querySelector('.wish');b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'찜했어요':'찜하기'}}],
+['31','control','스위치','Switch','알림처럼 바로 적용되는 설정','알림 설정을 스위치로 만들고, 켜면 손잡이가 오른쪽으로 미끄러지면서 바탕이 파랗게 바뀌게 해 줘.','손잡이 250ms ease-out',`<button class="sw" role="switch" aria-checked="true" aria-label="알림"></button>`,el=>{const s=el.querySelector('.sw');s.onclick=()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true')}],
+['32','control','세그먼트','Segmented control','일·주·월처럼 보기 방식을 바꿀 때','일, 주, 월을 세그먼트로 묶고 고른 칸으로 흰 알약이 미끄러져 이동하게 해 줘.','translateX 250ms ease-out',`<div class="sg"><span class="pill"></span><button aria-pressed="true">일</button><button aria-pressed="false">주</button><button aria-pressed="false">월</button></div>`,el=>{const p=el.querySelector('.pill'),bs=[...el.querySelectorAll('.sg button')];bs.forEach((b,i)=>b.onclick=()=>{p.style.transform=`translateX(${i*100}%)`;bs.forEach(x=>x.setAttribute('aria-pressed',x===b))})}],
+['33','control','라디오','Radio button','배송 방법처럼 하나만 고를 때','배송 방법을 라디오로 만들고, 고른 항목의 동그라미 안에 파란 점이 톡 생기게 해 줘.','점 scale 0→1 200ms',`<div class="rd"><label><input type="radio" name="r33" checked><span class="o"></span>일반 배송</label><label><input type="radio" name="r33"><span class="o"></span>새벽 배송</label></div>`],
+['34','control','칩','Chip','필터 여러 개를 고를 때','검색 필터를 칩으로 만들고, 누른 칩만 파란 바탕에 흰 글자로 바뀌게 해 줘.','색 전환 150ms',`<div class="chips">${['한식','카페','주차','단체석','반려견'].map((t,i)=>`<button aria-pressed="${i==1}">${t}</button>`).join('')}</div>`,el=>{el.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'))}],
+['35','control','탭 인디케이터','Tab indicator','홈·저장·프로필처럼 탭을 오갈 때','탭을 바꾸면 아래 파란 밑줄이 고른 탭 밑으로 미끄러지듯 따라가게 해 줘.','translateX 250ms ease-out',`<div class="tabs" role="tablist"><span class="ul"></span><button role="tab" aria-selected="true">홈</button><button role="tab" aria-selected="false">저장</button><button role="tab" aria-selected="false">프로필</button></div>`,el=>{const u=el.querySelector('.ul'),bs=[...el.querySelectorAll('.tabs button')];bs.forEach((b,i)=>b.onclick=()=>{u.style.transform=`translateX(${i*100}%)`;bs.forEach(x=>x.setAttribute('aria-selected',x===b))})}],
+['36','control','스테퍼','Stepper','인원·수량을 하나씩 늘리고 줄일 때','인원을 빼기·숫자·더하기 스테퍼로 만들고, 최대 인원에 닿으면 더하기 버튼을 흐리게 막아 줘.','최소·최대에서 disabled',`<div class="stp"><button aria-label="빼기">−</button><b>2</b><button aria-label="더하기">+</button></div>`,el=>{const [m,p]=el.querySelectorAll('.stp button'),b=el.querySelector('.stp b');let n=2;const r=()=>{b.textContent=n;m.disabled=n<=1;p.disabled=n>=4};m.onclick=()=>{n--;r()};p.onclick=()=>{n++;r()};r()}],
+/* web scroll motions (두 번째 영상 01~09) */
+['37','web','페이드 업','Fade up','섹션 내용이 화면에 들어올 때(W01)','섹션 내용이 화면에 들어오면 아래에서 16px 올라오면서 서서히 나타나게 해 줘. 한 번만.','opacity 0→1, y 16→0, 500ms ease-out',`<div class="sbox"><div class="pad"></div>${'<div class="blk fu"></div>'.repeat(6)}<div class="pad"></div></div><span class="hint">안에서 스크롤</span>`,el=>obs(el,'.fu')],
+['38','web','패럴랙스','Parallax','히어로·사진 섹션에 깊이감(W02)','배경 이미지는 스크롤보다 느리게, 위의 글자는 평소 속도로 움직이는 패럴랙스를 넣어 줘. 차이는 은은하게.','배경 이동 = 스크롤 × 0.3',`<div class="sbox"><div class="pad"></div><div class="par"><div class="bg"></div><span class="fg">패럴랙스 사진</span></div><div class="pad"></div><div class="pad"></div></div><span class="hint">안에서 스크롤</span>`,el=>{const b=el.querySelector('.sbox'),g=el.querySelector('.bg');b.onscroll=()=>{g.style.transform=`translateY(${b.scrollTop*0.3}px)`}}],
+['39','web','스티키 헤더','Sticky header','스크롤해도 메뉴를 계속 써야 할 때(W03)','스크롤해도 헤더가 위에 붙어 있게 하고, 내려가기 시작하면 높이를 조금 줄이고 그림자를 깔아 줘.','padding·그림자 200ms',`<div class="sbox"><div class="sh">헤더</div>${blks(7)}</div><span class="hint">안에서 스크롤</span>`,el=>{const b=el.querySelector('.sbox'),h=el.querySelector('.sh');b.onscroll=()=>h.classList.toggle('stuck',b.scrollTop>4)}],
+['40','web','가로 스크롤','Horizontal scroll','사례·제품을 옆으로 넘겨 보여 줄 때(W04)','이 섹션은 세로로 스크롤하면 화면에 고정된 채 카드 줄이 옆으로 흘러가게 해 줘.','sticky + translateX = 진행률',`<div class="hz"><div class="tall"><div class="pin"><div class="row">${lines(6)}</div></div></div></div><span class="hint">안에서 스크롤</span>`,el=>{const b=el.querySelector('.hz'),r=el.querySelector('.row');b.onscroll=()=>{const t=b.scrollTop/(b.scrollHeight-b.clientHeight);r.style.transform=`translateX(${-t*(r.scrollWidth-b.clientWidth+28)}px)`}}],
+['41','web','스케일 인','Scale in','이미지·카드를 강조하며 등장시킬 때(W05)','이미지가 화면에 들어오면 92% 크기에서 원래 크기로 커지면서 나타나게 해 줘.','scale .92→1 + opacity, 500ms',`<div class="sbox"><div class="pad"></div>${'<div class="blk si" style="height:70px"></div>'.repeat(4)}<div class="pad"></div></div><span class="hint">안에서 스크롤</span>`,el=>obs(el,'.si')],
+['42','web','텍스트 리빌','Text reveal','큰 제목을 인상적으로 보여 줄 때(W06)','큰 제목이 보이면 단어마다 아래에서 위로 가려졌던 글자가 차례로 드러나게 해 줘.','단어별 y 105%→0, 80ms 간격',`<div class="sbox"><div class="pad"></div><div class="pad"></div><p class="tr2"><span><i>보이는</i></span> <span><i>그대로</i></span> <span><i>말하세요</i></span></p><div class="pad"></div><div class="pad"></div></div><span class="hint">안에서 스크롤</span>`,el=>obs(el,'.tr2')],
+['43','web','스태거','Stagger','카드 여러 장이 함께 등장할 때(W07)','카드 목록이 보이면 한꺼번에가 아니라 60ms씩 차례로 올라오며 나타나게 해 줘.','카드마다 60ms 지연',`<div class="sbox"><div class="pad"></div><div class="pad"></div><div class="st">${blks(4)}</div><div class="pad"></div></div><span class="hint">안에서 스크롤</span>`,el=>obs(el,'.st')],
+['44','web','진행 바(읽기)','Reading progress','긴 페이지에서 남은 분량을 알릴 때(W08)','페이지 맨 위에 얇은 진행 바를 두고, 스크롤한 만큼 왼쪽부터 채워지게 해 줘.','scaleX = 스크롤 비율',`<div class="sbox"><div class="wpb"></div>${blks(8)}</div><span class="hint">안에서 스크롤</span>`,el=>{const b=el.querySelector('.sbox'),l=el.querySelector('.wpb');b.onscroll=()=>{l.style.transform=`scaleX(${b.scrollTop/(b.scrollHeight-b.clientHeight)})`}}],
+['45','web','무한 흐름 띠','Infinite marquee','고객사 로고·키워드를 끝없이 흘릴 때(W09)','고객사 로고 줄이 끊김 없이 왼쪽으로 계속 흐르게 하고, 마우스를 올리면 멈추게 해 줘.','10s linear 반복, hover 시 정지',`<div class="mq"><div class="in">${['LOGO','BRAND','SHOP','CAFE','STUDIO','LAB'].concat(['LOGO','BRAND','SHOP','CAFE','STUDIO','LAB']).map(t=>`<i>${t}</i>`).join('')}</div></div>`],
+];
+
+function obs(el,sel){const root=el.querySelector('.sbox');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root,threshold:.4});el.querySelectorAll(sel).forEach(x=>io.observe(x))}
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('groups');
+for(const g of Object.keys(GROUPS)){
+  const items=M.filter(m=>m[1]===g); if(!items.length)continue;
+  const sec=document.createElement('section'); sec.dataset.g=g;
+  sec.innerHTML=`<h2 class="grp">${GROUPS[g]}<span>${items.length}개</span></h2><div class="grid"></div>`;
+  const grid=sec.querySelector('.grid');
+  for(const m of items){
+    const [no,,ko,en,use,pr,spec,demo,init]=m;
+    const c=document.createElement('article'); c.className='card'; c.id='M'+no;
+    c.dataset.text=(no+' M'+no+' '+ko+' '+en+' '+use+' '+pr).toLowerCase();
+    c.innerHTML=`<div class="stage">${demo}</div><div class="meta"><div class="top"><span class="no">M${no}</span><span class="nm">${esc(ko)}</span><span class="en">${esc(en)}</span></div><p class="use">${esc(use)}</p><p class="prompt">“${esc(pr)}”</p><span class="spec">${esc(spec)}</span><button class="copy" type="button">요청 문장 복사</button></div>`;
+    grid.appendChild(c);
+    try{ if(init) init(c); }catch(e){}
+    const btn=c.querySelector('.copy');
+    btn.onclick=async()=>{const txt=`[M${no} ${ko}] ${pr} (${spec})`;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}btn.textContent=ok?'복사했어요':'복사 안 됨: 문장을 직접 선택하세요';setTimeout(()=>btn.textContent='요청 문장 복사',1600)};
+  }
+  box.appendChild(sec);
+}
+let F='all';
+const q=document.getElementById('q'),cnt=document.getElementById('cnt'),empty=document.getElementById('empty');
+function apply(){const t=q.value.trim().toLowerCase();let n=0;document.querySelectorAll('section[data-g]').forEach(s=>{let k=0;s.querySelectorAll('.card').forEach(c=>{const v=(F==='all'||s.dataset.g===F)&&(!t||c.dataset.text.includes(t));c.hidden=!v;if(v)k++});s.hidden=!k;n+=k});cnt.textContent=n+'개';empty.hidden=!!n}
+q.oninput=apply;
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+apply();
+if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}
+</script>
+</body>
+</html>

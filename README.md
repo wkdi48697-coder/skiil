@@ -19,6 +19,7 @@
 | `web-design-guidelines` | 버셀 웹 인터페이스 가이드라인으로 UI 코드 점검(접근성·UX, 파일:줄 단위로 지적) | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (저장소에 라이선스 파일 없음) |
 | `emil-design-eng` | Emil Kowalski의 디자인 엔지니어링 스킬 21개(애니메이션 곡선·시간·연출, 제스처, 모션 검토) | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) |
 | `motion-library` | UI 모션 45가지 번호 사전(M01–M45). 번호로 부르면 사양대로 넣고, UI 작업 때 알맞은 모션을 골라 적용 | 직접 작성 |
+| `store-cost-report` | 직영점 매출 대비 동원 배송(원가 비중) 분석과 상급자 보고 절차(계산 기준, 시점 효과 구분, 예상 질문) | 직접 작성 |
 
 `document-skills`·`example-skills`·`academy-guide`·`discernment-nudge` 는 anthropics/skills 원본 스킬을 플러그인별 폴더로 나눠 담았습니다(각 스킬의 LICENSE.txt·THIRD_PARTY_NOTICES.md 포함). `claude-api` 는 이름에 예약어(claude)가 들어가 claude.ai에서 경고가 나서 뺐습니다. Claude 앱에는 xlsx·docx·pptx·pdf 스킬이 이미 기본으로 들어 있으니, `document-skills`는 Claude Code 등 기본 스킬이 없는 곳에서만 설치하세요.
 

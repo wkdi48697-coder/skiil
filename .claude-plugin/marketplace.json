@@ -75,8 +75,14 @@
     {
       "name": "motion-library",
       "source": "./plugins/motion-library",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "UI 모션 45가지 번호 사전(M01–M45): 번호로 부르면 사양대로 적용"
+    },
+    {
+      "name": "store-cost-report",
+      "source": "./plugins/store-cost-report",
+      "version": "1.0.0",
+      "description": "직영점 원가 비중(매출 대비 동원 배송) 분석과 상급자 보고 절차"
     }
   ]
 }

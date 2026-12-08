@@ -1,0 +1,13 @@
+{
+  "name": "store-cost-report",
+  "description": "직영점 매출 대비 동원 배송(원가 비중) 분석·상급자 보고 절차",
+  "version": "1.0.0",
+  "author": {
+    "name": "wkdi48697-coder"
+  },
+  "keywords": [
+    "report",
+    "cost",
+    "stores"
+  ]
+}
