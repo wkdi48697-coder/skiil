@@ -47,6 +47,18 @@
       "source": "./plugins/taste-skill",
       "version": "2.5.1",
       "description": "Professional company websites with real-browser checks (from github.com/Leonxlnx/taste-skill v2.5.1, MIT)"
+    },
+    {
+      "name": "humanize-korean",
+      "source": "./plugins/humanize-korean",
+      "version": "2.4.8",
+      "description": "AI가 쓴 한글 텍스트를 사람이 쓴 글처럼 윤문 (from github.com/epoko77-ai/im-not-ai, MIT)"
+    },
+    {
+      "name": "k-skill",
+      "source": "./plugins/k-skill",
+      "version": "1.0.0",
+      "description": "한국인을 위한 Agent Skill 모음 — 철도/당근/쿠팡/카톡/정부24 등 (from github.com/NomaDamas/k-skill, MIT)"
     }
   ]
 }
