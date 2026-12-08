@@ -1,0 +1,10 @@
+{
+  "name": "emil-design-eng",
+  "description": "Emil Kowalski design engineering: UI polish, animation decisions (curve, duration, choreography), gestures, animation review.",
+  "version": "1.0.0",
+  "author": { "name": "Emil Kowalski" },
+  "homepage": "https://github.com/emilkowalski/skills",
+  "repository": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "keywords": ["design", "animation", "motion", "ui"]
+}

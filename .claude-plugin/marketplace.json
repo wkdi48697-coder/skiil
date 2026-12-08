@@ -59,6 +59,18 @@
       "source": "./plugins/k-skill",
       "version": "1.0.0",
       "description": "한국인을 위한 Agent Skill 모음 — 철도/당근/쿠팡/카톡/정부24 등 (from github.com/NomaDamas/k-skill, MIT)"
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "./plugins/web-design-guidelines",
+      "version": "1.0.0",
+      "description": "버셀 웹 인터페이스 가이드라인으로 UI 코드 점검 (from github.com/vercel-labs/agent-skills)"
+    },
+    {
+      "name": "emil-design-eng",
+      "source": "./plugins/emil-design-eng",
+      "version": "1.0.0",
+      "description": "Emil Kowalski 디자인 엔지니어링: 애니메이션·모션·UI 다듬기 21개 스킬 (from github.com/emilkowalski/skills, MIT)"
     }
   ]
 }

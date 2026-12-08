@@ -1,0 +1,9 @@
+{
+  "name": "web-design-guidelines",
+  "description": "Vercel Web Interface Guidelines review: audit UI code for design, accessibility and UX, findings as file:line.",
+  "version": "1.0.0",
+  "author": { "name": "vercel-labs" },
+  "homepage": "https://github.com/vercel-labs/agent-skills",
+  "repository": "https://github.com/vercel-labs/agent-skills",
+  "keywords": ["design", "accessibility", "ux", "review"]
+}
